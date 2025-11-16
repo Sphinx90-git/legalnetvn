@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LegalNetVN - Votre passerelle légale vers le Vietnam.</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#0A1A2F', // Deep Navy Blue
+                        'accent-gold': '#D4AF37', // Metallic Gold approximation
+                        'soft-white': '#F8F8F8',  // For breathable areas
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', '"Noto Sans"', 'sans-serif', '"Apple Color Emoji"', '"Segoe UI Emoji"', '"Segoe UI Symbol"', '"Noto Color Emoji"'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles if needed, but primarily use Tailwind */
+        .header-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="font-sans text-primary-dark bg-soft-white">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full bg-primary-dark text-soft-white z-50 header-shadow">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center text-2xl font-bold text-accent-gold">
+                <span class="h-8 w-8 mr-2 flex items-center justify-center rounded-full border border-accent-gold text-sm font-bold">LN</span>
+                LegalNetVN
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <div class="lg:hidden">
+                <button id="mobile-menu-button" class="text-soft-white focus:outline-none">
+                    <i data-feather="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Desktop Navigation & Language Switcher -->
+            <div class="hidden lg:flex items-center space-x-8">
+                <ul class="flex space-x-6">
+                    <li><a href="index.html" class="hover:text-accent-gold transition-colors duration-300" data-i18n="navHome">Accueil</a></li>
+                    <li><a href="about.html" class="hover:text-accent-gold transition-colors duration-300" data-i18n="navAbout">À propos</a></li>
+                    <li><a href="services.html" class="hover:text-accent-gold transition-colors duration-300" data-i18n="navServices">Services</a></li>
+                    <li><a href="pricing.html" class="hover:text-accent-gold transition-colors duration-300" data-i18n="navPricing">Tarifs</a></li>
+                    <li><a href="contact.html" class="hover:text-accent-gold transition-colors duration-300" data-i18n="navContact">Contact</a></li>
+                </ul>
+                <div class="lang-switcher flex space-x-2 border border-accent-gold rounded-full p-0.5">
+                    <button class="px-3 py-1 text-sm rounded-full transition-all duration-300 text-accent-gold hover:text-soft-white hover:bg-accent-gold/20" data-lang="fr">FR</button>
+                    <button class="px-3 py-1 text-sm rounded-full transition-all duration-300 text-accent-gold hover:text-soft-white hover:bg-accent-gold/20" data-lang="en">EN</button>
+                    <button class="px-3 py-1 text-sm rounded-full transition-all duration-300 text-accent-gold hover:text-soft-white hover:bg-accent-gold/20" data-lang="vn">VN</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu (hidden by default) -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-primary-dark pb-4">
+            <ul class="flex flex-col items-center space-y-4 pt-4">
+                <li><a href="index.html" class="block text-soft-white hover:text-accent-gold transition-colors duration-300 py-2" data-i18n="navHome">Accueil</a></li>
+                <li><a href="about.html" class="block text-soft-white hover:text-accent-gold transition-colors duration-300 py-2" data-i18n="navAbout">À propos</a></li>
+                <li><a href="services.html" class="block text-soft-white hover:text-accent-gold transition-colors duration-300 py-2" data-i18n="navServices">Services</a></li>
+                <li><a href="pricing.html" class="block text-soft-white hover:text-accent-gold transition-colors duration-300 py-2" data-i18n="navPricing">Tarifs</a></li>
+                <li><a href="contact.html" class="block text-soft-white hover:text-accent-gold transition-colors duration-300 py-2" data-i18n="navContact">Contact</a></li>
+            </ul>
+            <div class="lang-switcher flex justify-center space-x-2 mt-4 border-t border-accent-gold/50 pt-4">
+                <button class="px-3 py-1 text-sm rounded-full transition-all duration-300 text-accent-gold hover:text-soft-white hover:bg-accent-gold/20" data-lang="fr">FR</button>
+                <button class="px-3 py-1 text-sm rounded-full transition-all duration-300 text-accent-gold hover:text-soft-white hover:bg-accent-gold/20" data-lang="en">EN</button>
+                <button class="px-3 py-1 text-sm rounded-full transition-all duration-300 text-accent-gold hover:text-soft-white hover:bg-accent-gold/20" data-lang="vn">VN</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section with Vanta.js Background -->
+        <section id="vanta-bg" class="relative flex items-center justify-center h-screen pt-20 overflow-hidden bg-primary-dark">
+            <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-center px-4">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-soft-white mb-6 leading-tight" data-aos="fade-up" data-aos-delay="200" data-i18n="heroSlogan">
+                    Votre passerelle légale vers le Vietnam.
+                </h1>
+                <p class="text-lg md:text-xl text-soft-white/80 max-w-2xl mb-10" data-aos="fade-up" data-aos-delay="400" data-i18n="heroDescription">
+                    Accompagnement expert pour toutes vos formalités administratives, pour vivre, travailler ou voyager au Vietnam.
+                </p>
+                <a href="contact.html" class="bg-accent-gold text-primary-dark font-semibold px-8 py-4 rounded-lg shadow-lg hover:bg-yellow-600 transition duration-300 ease-in-out transform hover:scale-105 text-lg" data-aos="zoom-in" data-aos-delay="600" data-i18n="heroCTA">
+                    Commencer mes démarches
+                </a>
+            </div>
+        </section>
+
+        <!-- Key Services Section -->
+        <section class="py-20 bg-soft-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-16 text-primary-dark" data-aos="fade-up" data-i18n="keyServicesTitle">Nos services clés</h2>
+                <div class="grid md:grid-cols-3 gap-10">
+                    <div class="bg-white rounded-xl shadow-lg p-8 text-center flex flex-col items-center transform transition duration-300 hover:scale-105 hover:shadow-xl border-t-4 border-accent-gold" data-aos="fade-up" data-aos-delay="100">
+                        <i data-feather="globe" class="w-12 h-12 text-accent-gold mb-6"></i>
+                        <h3 class="text-2xl font-semibold mb-4 text-primary-dark" data-i18n="keyService1Title">Visa Vietnam</h3>
+                        <p class="text-gray-600 mb-6" data-i18n="keyService1Desc">Obtenez facilement votre visa de tourisme ou d'affaires pour le Vietnam.</p>
+                        <a href="services.html#visa" class="text-accent-gold hover:underline font-medium" data-i18n="learnMore">En savoir plus <i data-feather="arrow-right" class="inline-block w-4 h-4 ml-1"></i></a>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-8 text-center flex flex-col items-center transform transition duration-300 hover:scale-105 hover:shadow-xl border-t-4 border-accent-gold" data-aos="fade-up" data-aos-delay="200">
+                        <i data-feather="briefcase" class="w-12 h-12 text-accent-gold mb-6"></i>
+                        <h3 class="text-2xl font-semibold mb-4 text-primary-dark" data-i18n="keyService2Title">Permis de Travail</h3>
+                        <p class="text-gray-600 mb-6" data-i18n="keyService2Desc">Simplifiez vos démarches pour travailler légalement au Vietnam.</p>
+                        <a href="services.html#work-permit" class="text-accent-gold hover:underline font-medium" data-i18n="learnMore">En savoir plus <i data-feather="arrow-right" class="inline-block w-4 h-4 ml-1"></i></a>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-8 text-center flex flex-col items-center transform transition duration-300 hover:scale-105 hover:shadow-xl border-t-4 border-accent-gold" data-aos="fade-up" data-aos-delay="300">
+                        <i data-feather="home" class="w-12 h-12 text-accent-gold mb-6"></i>
+                        <h3 class="text-2xl font-semibold mb-4 text-primary-dark" data-i18n="keyService3Title">Création d'entreprise</h3>
+                        <p class="text-gray-600 mb-6" data-i18n="keyService3Desc">Lancez votre entreprise au Vietnam avec un accompagnement expert.</p>
+                        <a href="services.html#business" class="text-accent-gold hover:underline font-medium" data-i18n="learnMore">En savoir plus <i data-feather="arrow-right" class="inline-block w-4 h-4 ml-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="py-20 bg-primary-dark text-soft-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-16" data-aos="fade-up" data-i18n="whyChooseTitle">Pourquoi nous choisir ?</h2>
+                <div class="grid md:grid-cols-3 gap-12 text-center">
+                    <div class="flex flex-col items-center" data-aos="fade-up" data-aos-delay="100">
+                        <div class="bg-accent-gold/20 p-4 rounded-full mb-6">
+                            <i data-feather="zap" class="w-10 h-10 text-accent-gold"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3 text-accent-gold" data-i18n="whyChoose1Title">Rapidité</h3>
+                        <p class="text-soft-white/80" data-i18n="whyChoose1Desc">Des démarches optimisées pour un traitement rapide de vos dossiers.</p>
+                    </div>
+                    <div class="flex flex-col items-center" data-aos="fade-up" data-aos-delay="200">
+                        <div class="bg-accent-gold/20 p-4 rounded-full mb-6">
+                            <i data-feather="award" class="w-10 h-10 text-accent-gold"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3 text-accent-gold" data-i18n="whyChoose2Title">Expertise</h3>
+                        <p class="text-soft-white/80" data-i18n="whyChoose2Desc">Une connaissance approfondie des lois et procédures vietnamiennes.</p>
+                    </div>
+                    <div class="flex flex-col items-center" data-aos="fade-up" data-aos-delay="300">
+                        <div class="bg-accent-gold/20 p-4 rounded-full mb-6">
+                            <i data-feather="message-circle" class="w-10 h-10 text-accent-gold"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3 text-accent-gold" data-i18n="whyChoose3Title">Service en Français</h3>
+                        <p class="text-soft-white/80" data-i18n="whyChoose3Desc">Un interlocuteur dédié qui parle votre langue pour une communication claire.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="py-20 bg-soft-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-16 text-primary-dark" data-aos="fade-up" data-i18n="howItWorksTitle">Comment ça marche ?</h2>
+                <div class="grid md:grid-cols-3 gap-10">
+                    <!-- Step 1 -->
+                    <div class="flex flex-col items-center text-center p-8 bg-white rounded-xl shadow-lg border-b-4 border-accent-gold" data-aos="fade-up" data-aos-delay="100">
+                        <div class="relative mb-6">
+                            <div class="w-16 h-16 bg-accent-gold/20 rounded-full flex items-center justify-center">
+                                <span class="text-3xl font-bold text-accent-gold">1</span>
+                            </div>
+                            <i data-feather="send" class="absolute bottom-0 right-0 -mr-2 -mb-2 w-8 h-8 text-primary-dark bg-accent-gold p-1 rounded-full"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3 text-primary-dark" data-i18n="howItWorks1Title">Contactez-nous</h3>
+                        <p class="text-gray-600" data-i18n="howItWorks1Desc">Décrivez-nous votre besoin via notre formulaire ou WhatsApp.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="flex flex-col items-center text-center p-8 bg-white rounded-xl shadow-lg border-b-4 border-accent-gold" data-aos="fade-up" data-aos-delay="200">
+                        <div class="relative mb-6">
+                            <div class="w-16 h-16 bg-accent-gold/20 rounded-full flex items-center justify-center">
+                                <span class="text-3xl font-bold text-accent-gold">2</span>
+                            </div>
+                            <i data-feather="file-text" class="absolute bottom-0 right-0 -mr-2 -mb-2 w-8 h-8 text-primary-dark bg-accent-gold p-1 rounded-full"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3 text-primary-dark" data-i18n="howItWorks2Title">Préparation du dossier</h3>
+                        <p class="text-gray-600" data-i18n="howItWorks2Desc">Nous vous guidons pour rassembler tous les documents nécessaires.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="flex flex-col items-center text-center p-8 bg-white rounded-xl shadow-lg border-b-4 border-accent-gold" data-aos="fade-up" data-aos-delay="300">
+                        <div class="relative mb-6">
+                            <div class="w-16 h-16 bg-accent-gold/20 rounded-full flex items-center justify-center">
+                                <span class="text-3xl font-bold text-accent-gold">3</span>
+                            </div>
+                            <i data-feather="check-circle" class="absolute bottom-0 right-0 -mr-2 -mb-2 w-8 h-8 text-primary-dark bg-accent-gold p-1 rounded-full"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3 text-primary-dark" data-i18n="howItWorks3Title">Finalisation & Suivi</h3>
+                        <p class="text-gray-600" data-i18n="howItWorks3Desc">Nous nous occupons des démarches et vous tenons informé.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-dark text-soft-white py-12">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
+            <!-- Logo & Description -->
+            <div class="md:col-span-1">
+                <a href="index.html" class="flex items-center text-3xl font-bold text-accent-gold mb-4">
+                    <span class="h-10 w-10 mr-2 flex items-center justify-center rounded-full border border-accent-gold text-base font-bold">LN</span>
+                    LegalNetVN
+                </a>
+                <p class="text-soft-white/80" data-i18n="footerDesc">
+                    Votre partenaire de confiance pour toutes vos formalités au Vietnam. Simplifiez votre arrivée, votre séjour et votre activité professionnelle.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="md:col-span-1">
+                <h3 class="text-xl font-semibold text-accent-gold mb-5" data-i18n="footerQuickLinks">Liens Rapides</h3>
+                <ul class="space-y-3">
+                    <li><a href="index.html" class="hover:text-accent-gold transition-colors duration-300" data-i18n="navHome">Accueil</a></li>
+                    <li><a href="about.html" class="hover:text-accent-gold transition-colors duration-300" data-i18n="navAbout">À propos</a></li>
+                    <li><a href="services.html" class="hover:text-accent-gold transition-colors duration-300" data-i18n="navServices">Services</a></li>
+                    <li><a href="pricing.html" class="hover:text-accent-gold transition-colors duration-300" data-i18n="navPricing">Tarifs</a></li>
+                    <li><a href="contact.html" class="hover:text-accent-gold transition-colors duration-300" data-i18n="navContact">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="md:col-span-1">
+                <h3 class="text-xl font-semibold text-accent-gold mb-5" data-i18n="footerContactInfo">Nous Contacter</h3>
+                <ul class="space-y-3">
+                    <li class="flex items-center"><i data-feather="mail" class="w-5 h-5 mr-3 text-accent-gold"></i> <a href="mailto:contact@legalnetvn.com" class="hover:text-accent-gold transition-colors duration-300">contact@legalnetvn.com</a></li>
+                    <li class="flex items-center"><i data-feather="phone" class="w-5 h-5 mr-3 text-accent-gold"></i> <a href="tel:+84123456789" class="hover:text-accent-gold transition-colors duration-300" data-i18n="footerPhonePlaceholder">+84 123 456 789</a></li>
+                    <li class="flex items-center"><i data-feather="map-pin" class="w-5 h-5 mr-3 text-accent-gold"></i> <span data-i18n="footerAddressPlaceholder">123 Rue de la Paix, Hanoï, Vietnam</span></li>
+                </ul>
+                <div class="flex space-x-4 mt-6">
+                    <a href="#" class="text-soft-white hover:text-accent-gold transition-colors duration-300" aria-label="Facebook"><i data-feather="facebook" class="w-6 h-6"></i></a>
+                    <a href="#" class="text-soft-white hover:text-accent-gold transition-colors duration-300" aria-label="LinkedIn"><i data-feather="linkedin" class="w-6 h-6"></i></a>
+                    <a href="https://wa.me/+84123456789" target="_blank" class="text-soft-white hover:text-accent-gold transition-colors duration-300" aria-label="WhatsApp"><i data-feather="message-square" class="w-6 h-6"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-accent-gold/20 mt-10 pt-8 text-center text-soft-white/60">
+            <p data-i18n="copyright">&copy; 2024 LegalNetVN. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // AOS Initialization
+        AOS.init({
+            duration: 1000,
+            once: true,
+        });
+
+        // Feather Icons Replacement
+        feather.replace();
+
+        // Vanta.js Initialization for Hero Section
+        VANTA.GLOBE({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            backgroundColor: 0x0A1A2F, // Deep Navy Blue
+            color: 0xD4AF37, // Gold for globe lines/dots
+            size: 0.8,
+            glowColor: 0xD4AF37 // Gold glow
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Multilingual Logic
+        const translations = {
+            fr: {
+                navHome: "Accueil",
+                navAbout: "À propos",
+                navServices: "Services",
+                navContact: "Contact",
+                heroSlogan: "Votre passerelle légale vers le Vietnam.",
+                heroDescription: "Accompagnement expert pour toutes vos formalités administratives, pour vivre, travailler ou voyager au Vietnam.",
+                heroCTA: "Commencer mes démarches",
+                keyServicesTitle: "Nos services clés",
+                keyService1Title: "Visa Vietnam",
+                keyService1Desc: "Obtenez facilement votre visa de tourisme ou d'affaires pour le Vietnam.",
+                keyService2Title: "Permis de Travail",
+                keyService2Desc: "Simplifiez vos démarches pour travailler légalement au Vietnam.",
+                keyService3Title: "Création d'entreprise",
+                keyService3Desc: "Lancez votre entreprise au Vietnam avec un accompagnement expert.",
+                learnMore: "En savoir plus",
+                whyChooseTitle: "Pourquoi nous choisir ?",
+                whyChoose1Title: "Rapidité",
+                whyChoose1Desc: "Des démarches optimisées pour un traitement rapide de vos dossiers.",
+                whyChoose2Title: "Expertise",
+                whyChoose2Desc: "Une connaissance approfondie des lois et procédures vietnamiennes.",
+                whyChoose3Title: "Service en Français",
+                whyChoose3Desc: "Un interlocuteur dédié qui parle votre langue pour une communication claire.",
+                howItWorksTitle: "Comment ça marche ?",
+                howItWorks1Title: "Contactez-nous",
+                howItWorks1Desc: "Décrivez-nous votre besoin via notre formulaire ou WhatsApp.",
+                howItWorks2Title: "Préparation du dossier",
+                howItWorks2Desc: "Nous vous guidons pour rassembler tous les documents nécessaires.",
+                howItWorks3Title: "Finalisation & Suivi",
+                howItWorks3Desc: "Nous nous occupons des démarches et vous tenons informé.",
+                footerDesc: "Votre partenaire de confiance pour toutes vos formalités au Vietnam. Simplifiez votre arrivée, votre séjour et votre activité professionnelle.",
+                footerQuickLinks: "Liens Rapides",
+                footerContactInfo: "Nous Contacter",
+                footerPhonePlaceholder: "+84 123 456 789",
+                footerAddressPlaceholder: "123 Rue de la Paix, Hanoï, Vietnam",
+                copyright: "&copy; 2024 LegalNetVN. Tous droits réservés.",
+                aboutHeroSlogan: "Notre Mission : Faciliter Votre Aventure au Vietnam.",
+                aboutHeroDescription: "LegalNetVN est votre partenaire dédié pour naviguer avec succès dans les démarches administratives et légales au Vietnam. Nous sommes là pour simplifier votre installation, votre travail ou vos voyages.",
+                aboutMissionTitle: "Notre Mission",
+                aboutMissionDesc: "Notre mission est de rendre l'accès au Vietnam simple et serein pour les francophones. Nous vous offrons un accompagnement personnalisé et transparent pour toutes vos formalités, du visa à la création d'entreprise. Nous croyons que la clarté et l'efficacité sont essentielles pour une expérience réussie à l'étranger.",
+                aboutValuesTitle: "Nos Valeurs",
+                aboutValue1Title: "Transparence",
+                aboutValue1Desc: "Communication claire et honnête à chaque étape de votre dossier.",
+                aboutValue2Title: "Rapidité",
+                aboutValue2Desc: "Des processus optimisés pour un gain de temps précieux.",
+                aboutValue3Title: "Expertise",
+                aboutValue3Desc: "Une équipe expérimentée et à jour sur la législation vietnamienne.",
+                servicesHeroSlogan: "Des Solutions Complètes pour Votre Séjour au Vietnam.",
+                servicesHeroDescription: "Que vous soyez touriste, professionnel ou entrepreneur, LegalNetVN propose une gamme complète de services adaptés à vos besoins spécifiques au Vietnam.",
+                serviceVisaTourismeTitle: "Visa de tourisme",
+                serviceVisaTourismeDesc: "Facilitez votre entrée au Vietnam pour des vacances inoubliables.",
+                serviceVisaBusinessTitle: "Visa business",
+                serviceVisaBusinessDesc: "Accompagnement complet pour vos voyages d'affaires et rencontres professionnelles.",
+                serviceTRCTitle: "TRC – Carte de résident temporaire",
+                serviceTRCDesc: "Obtenez votre carte de résident temporaire pour un séjour prolongé et serein.",
+                servicePermisTravailTitle: "Permis de travail",
+                servicePermisTravailDesc: "Nous simplifions l'obtention de votre permis pour travailler légalement au Vietnam.",
+                serviceCreationEntrepriseTitle: "Création d'entreprise",
+                serviceCreationEntrepriseDesc: "Lancez votre activité au Vietnam avec un soutien juridique et administratif expert.",
+                serviceAdminDiversTitle: "Accompagnement administratif divers",
+                serviceAdminDiversDesc: "Assistance pour l'ouverture de compte bancaire, contrats, documents et bien plus.",
+                contactHeroSlogan: "Contactez-nous – Nous Sommes Là Pour Vous Aider.",
+                contactHeroDescription: "Une question, un projet, une démarche complexe ? Notre équipe est prête à vous écouter et vous apporter des solutions.",
+                contactFormTitle: "Envoyez-nous un message",
+                contactFormName: "Nom complet",
+                contactFormEmail: "Adresse e-mail",
+                contactFormWhatsapp: "Numéro WhatsApp",
+                contactFormMessage: "Votre message",
+                contactFormButton: "Envoyer le message",
+                contactOr: "Ou",
+                contactWhatsappButton: "Contacter via WhatsApp",
+                contactFindUs: "Où nous trouver",
+                contactOpeningHours: "Horaires d'ouverture",
+                contactHoursDesc: "Du lundi au vendredi : 9h00 - 17h00",
+                contactOfficeLocation: "Nos bureaux",
+                contactOfficeAddress: "123 Rue de la Paix, Quartier Hoan Kiem, Hanoï, Vietnam",
+                pricingHeroSlogan: "Nos Tarifs – Des Solutions Flexibles.",
+                pricingHeroDescription: "Découvrez nos options tarifaires claires et adaptées à chaque besoin. Contactez-nous pour un devis personnalisé et transparent.",
+                pricingTitle: "Nos Offres de Services",
+                pricingPlaceholderFrom: "À partir de",
+                pricingPlaceholderOnQuote: "Sur devis",
+                pricingCTA: "Demander un devis",
+            },
+            en: {
+                navHome: "Home",
+                navAbout: "About",
+                navServices: "Services",
+                navPricing: "Pricing",
+                navContact: "Contact",
+                heroSlogan: "Your Legal Gateway to Vietnam.",
+                heroDescription: "Expert assistance for all your administrative formalities to live, work, or travel in Vietnam.",
+                heroCTA: "Start My Procedures",
+                keyServicesTitle: "Our Key Services",
+                keyService1Title: "Vietnam Visa",
+                keyService1Desc: "Easily obtain your tourist or business visa for Vietnam.",
+                keyService2Title: "Work Permit",
+                keyService2Desc: "Simplify your procedures to legally work in Vietnam.",
+                keyService3Title: "Business Creation",
+                keyService3Desc: "Launch your business in Vietnam with expert support.",
+                learnMore: "Learn more",
+                whyChooseTitle: "Why Choose Us?",
+                whyChoose1Title: "Speed",
+                whyChoose1Desc: "Optimized processes for quick handling of your files.",
+                whyChoose2Title: "Expertise",
+                whyChoose2Desc: "In-depth knowledge of Vietnamese laws and procedures.",
+                whyChoose3Title: "French-speaking Service",
+                whyChoose3Desc: "A dedicated contact who speaks your language for clear communication.",
+                howItWorksTitle: "How It Works?",
+                howItWorks1Title: "Contact Us",
+                howItWorks1Desc: "Describe your needs via our form or WhatsApp.",
+                howItWorks2Title: "File Preparation",
+                howItWorks2Desc: "We guide you to gather all necessary documents.",
+                howItWorks3Title: "Finalization & Follow-up",
+                howItWorks3Desc: "We handle the procedures and keep you informed.",
+                footerDesc: "Your trusted partner for all your formalities in Vietnam. Simplify your arrival, stay, and professional activities.",
+                footerQuickLinks: "Quick Links",
+                footerContactInfo: "Contact Us",
+                footerPhonePlaceholder: "+84 123 456 789",
+                footerAddressPlaceholder: "123 Peace Street, Hanoi, Vietnam",
+                copyright: "&copy; 2024 LegalNetVN. All rights reserved.",
+                aboutHeroSlogan: "Our Mission: Facilitating Your Vietnam Adventure.",
+                aboutHeroDescription: "LegalNetVN is your dedicated partner to successfully navigate administrative and legal procedures in Vietnam. We are here to simplify your relocation, work, or travel.",
+                aboutMissionTitle: "Our Mission",
+                aboutMissionDesc: "Our mission is to make access to Vietnam simple and serene for French speakers. We offer personalized and transparent support for all your formalities, from visa to business creation. We believe clarity and efficiency are essential for a successful experience abroad.",
+                aboutValuesTitle: "Our Values",
+                aboutValue1Title: "Transparency",
+                aboutValue1Desc: "Clear and honest communication at every step of your application.",
+                aboutValue2Title: "Speed",
+                aboutValue2Desc: "Optimized processes for valuable time savings.",
+                aboutValue3Title: "Expertise",
+                aboutValue3Desc: "An experienced team up-to-date on Vietnamese legislation.",
+                servicesHeroSlogan: "Complete Solutions for Your Stay in Vietnam.",
+                servicesHeroDescription: "Whether you are a tourist, professional, or entrepreneur, LegalNetVN offers a comprehensive range of services tailored to your specific needs in Vietnam.",
+                serviceVisaTourismeTitle: "Tourist Visa",
+                serviceVisaTourismeDesc: "Facilitate your entry to Vietnam for an unforgettable vacation.",
+                serviceVisaBusinessTitle: "Business Visa",
+                serviceVisaBusinessDesc: "Comprehensive support for your business trips and professional meetings.",
+                serviceTRCTitle: "TRC – Temporary Resident Card",
+                serviceTRCDesc: "Obtain your temporary resident card for a prolonged and peaceful stay.",
+                servicePermisTravailTitle: "Work Permit",
+                servicePermisTravailDesc: "We simplify obtaining your permit to work legally in Vietnam.",
+                serviceCreationEntrepriseTitle: "Business Formation",
+                serviceCreationEntrepriseDesc: "Launch your business in Vietnam with expert legal and administrative support.",
+                serviceAdminDiversTitle: "Various Administrative Support",
+                serviceAdminDiversDesc: "Assistance for bank account opening, contracts, documents, and much more.",
+                contactHeroSlogan: "Contact Us – We Are Here To Help.",
+                contactHeroDescription: "A question, a project, a complex procedure? Our team is ready to listen and provide solutions.",
+                contactFormTitle: "Send Us a Message",
+                contactFormName: "Full Name",
+                contactFormEmail: "Email Address",
+                contactFormWhatsapp: "WhatsApp Number",
+                contactFormMessage: "Your Message",
+                contactFormButton: "Send Message",
+                contactOr: "Or",
+                contactWhatsappButton: "Contact via WhatsApp",
+                contactFindUs: "Where to find us",
+                contactOpeningHours: "Opening Hours",
+                contactHoursDesc: "Monday to Friday: 9:00 AM - 5:00 PM",
+                contactOfficeLocation: "Our Offices",
+                contactOfficeAddress: "123 Peace Street, Hoan Kiem District, Hanoi, Vietnam",
+                pricingHeroSlogan: "Our Pricing – Flexible Solutions.",
+                pricingHeroDescription: "Discover our clear pricing options tailored to every need. Contact us for a personalized and transparent quote.",
+                pricingTitle: "Our Service Offers",
+                pricingPlaceholderFrom: "Starting from",
+                pricingPlaceholderOnQuote: "Upon quotation",
+                pricingCTA: "Request a Quote",
+            },
+            vn: {
+                navHome: "Trang chủ",
+                navAbout: "Giới thiệu",
+                navServices: "Dịch vụ",
+                navPricing: "Bảng giá",
+                navContact: "Liên hệ",
+                heroSlogan: "Cổng pháp lý của bạn đến Việt Nam.",
+                heroDescription: "Hỗ trợ chuyên nghiệp mọi thủ tục hành chính để sống, làm việc hoặc du lịch tại Việt Nam.",
+                heroCTA: "Bắt đầu thủ tục của tôi",
+                keyServicesTitle: "Dịch vụ chính của chúng tôi",
+                keyService1Title: "Visa Việt Nam",
+                keyService1Desc: "Dễ dàng có được thị thực du lịch hoặc công tác cho Việt Nam.",
+                keyService2Title: "Giấy phép Lao động",
+                keyService2Desc: "Đơn giản hóa thủ tục để làm việc hợp pháp tại Việt Nam.",
+                keyService3Title: "Thành lập công ty",
+                keyService3Desc: "Khởi nghiệp tại Việt Nam với sự hỗ trợ của chuyên gia.",
+                learnMore: "Tìm hiểu thêm",
+                whyChooseTitle: "Tại sao chọn chúng tôi?",
+                whyChoose1Title: "Nhanh chóng",
+                whyChoose1Desc: "Quy trình tối ưu hóa để xử lý hồ sơ nhanh chóng.",
+                whyChoose2Title: "Chuyên môn",
+                whyChoose2Desc: "Kiến thức sâu rộng về luật pháp và thủ tục Việt Nam.",
+                whyChoose3Title: "Dịch vụ tiếng Pháp",
+                whyChoose3Desc: "Người liên hệ tận tâm nói ngôn ngữ của bạn để giao tiếp rõ ràng.",
+                howItWorksTitle: "Nó hoạt động như thế nào?",
+                howItWorks1Title: "Liên hệ với chúng tôi",
+                howItWorks1Desc: "Mô tả nhu cầu của bạn qua biểu mẫu hoặc WhatsApp.",
+                howItWorks2Title: "Chuẩn bị hồ sơ",
+                howItWorks2Desc: "Chúng tôi hướng dẫn bạn thu thập tất cả các tài liệu cần thiết.",
+                howItWorks3Title: "Hoàn tất & Theo dõi",
+                howItWorks3Desc: "Chúng tôi xử lý các thủ tục và thông báo cho bạn.",
+                footerDesc: "Đối tác đáng tin cậy của bạn cho mọi thủ tục tại Việt Nam. Đơn giản hóa việc đến, lưu trú và hoạt động chuyên nghiệp của bạn.",
+                footerQuickLinks: "Liên kết nhanh",
+                footerContactInfo: "Liên hệ với chúng tôi",
+                footerPhonePlaceholder: "+84 123 456 789",
+                footerAddressPlaceholder: "123 Đường Hòa Bình, Hà Nội, Việt Nam",
+                copyright: "&copy; 2024 LegalNetVN. Đã đăng ký bản quyền.",
+                aboutHeroSlogan: "Sứ mệnh của chúng tôi: Tạo thuận lợi cho cuộc phiêu lưu của bạn tại Việt Nam.",
+                aboutHeroDescription: "LegalNetVN là đối tác tận tâm của bạn để điều hướng thành công các thủ tục hành chính và pháp lý tại Việt Nam. Chúng tôi ở đây để đơn giản hóa việc chuyển nhà, công việc hoặc du lịch của bạn.",
+                aboutMissionTitle: "Sứ mệnh của chúng tôi",
+                aboutMissionDesc: "Sứ mệnh của chúng tôi là làm cho việc tiếp cận Việt Nam trở nên đơn giản và thanh thản cho người nói tiếng Pháp. Chúng tôi cung cấp hỗ trợ cá nhân hóa và minh bạch cho mọi thủ tục của bạn, từ thị thực đến thành lập doanh nghiệp. Chúng tôi tin rằng sự rõ ràng và hiệu quả là điều cần thiết để có trải nghiệm thành công ở nước ngoài.",
+                aboutValuesTitle: "Giá trị của chúng tôi",
+                aboutValue1Title: "Minh bạch",
+                aboutValue1Desc: "Giao tiếp rõ ràng và trung thực ở mọi bước trong hồ sơ của bạn.",
+                aboutValue2Title: "Nhanh chóng",
+                aboutValue2Desc: "Quy trình tối ưu hóa để tiết kiệm thời gian quý báu.",
+                aboutValue3Title: "Chuyên môn",
+                aboutValue3Desc: "Đội ngũ giàu kinh nghiệm và cập nhật luật pháp Việt Nam.",
+                servicesHeroSlogan: "Giải pháp toàn diện cho kỳ nghỉ của bạn tại Việt Nam.",
+                servicesHeroDescription: "Dù bạn là khách du lịch, chuyên gia hay doanh nhân, LegalNetVN cung cấp đầy đủ các dịch vụ phù hợp với nhu cầu cụ thể của bạn tại Việt Nam.",
+                serviceVisaTourismeTitle: "Visa du lịch",
+                serviceVisaTourismeDesc: "Tạo điều kiện thuận lợi cho việc nhập cảnh vào Việt Nam để có một kỳ nghỉ khó quên.",
+                serviceVisaBusinessTitle: "Visa công tác",
+                serviceVisaBusinessDesc: "Hỗ trợ toàn diện cho các chuyến công tác và cuộc họp chuyên nghiệp của bạn.",
+                serviceTRCTitle: "TRC – Thẻ tạm trú",
+                serviceTRCDesc: "Nhận thẻ tạm trú để có một kỳ nghỉ dài và yên bình.",
+                servicePermisTravailTitle: "Giấy phép lao động",
+                servicePermisTravailDesc: "Chúng tôi đơn giản hóa việc xin giấy phép để làm việc hợp pháp tại Việt Nam.",
+                serviceCreationEntrepriseTitle: "Thành lập doanh nghiệp",
+                serviceCreationEntrepriseDesc: "Khởi nghiệp tại Việt Nam với sự hỗ trợ pháp lý và hành chính chuyên nghiệp.",
+                serviceAdminDiversTitle: "Hỗ trợ hành chính đa dạng",
+                serviceAdminDiversDesc: "Hỗ trợ mở tài khoản ngân hàng, hợp đồng, tài liệu và nhiều hơn nữa.",
+                contactHeroSlogan: "Liên hệ với chúng tôi – Chúng tôi sẵn sàng trợ giúp.",
+                contactHeroDescription: "Một câu hỏi, một dự án, một thủ tục phức tạp? Đội ngũ của chúng tôi sẵn sàng lắng nghe và cung cấp cho bạn các giải pháp.",
+                contactFormTitle: "Gửi cho chúng tôi một tin nhắn",
+                contactFormName: "Họ và tên",
+                contactFormEmail: "Địa chỉ email",
+                contactFormWhatsapp: "Số WhatsApp",
+                contactFormMessage: "Tin nhắn của bạn",
+                contactFormButton: "Gửi tin nhắn",
+                contactOr: "Hoặc",
+                contactWhatsappButton: "Liên hệ qua WhatsApp",
+                contactFindUs: "Tìm chúng tôi",
+                contactOpeningHours: "Giờ mở cửa",
+                contactHoursDesc: "Thứ Hai đến Thứ Sáu: 9:00 sáng - 5:00 chiều",
+                contactOfficeLocation: "Văn phòng của chúng tôi",
+                contactOfficeAddress: "123 Đường Hòa Bình, Quận Hoàn Kiếm, Hà Nội, Việt Nam",
+                pricingHeroSlogan: "Bảng giá của chúng tôi – Giải pháp linh hoạt.",
+                pricingHeroDescription: "Khám phá các tùy chọn giá rõ ràng của chúng tôi phù hợp với mọi nhu cầu. Liên hệ với chúng tôi để được báo giá cá nhân hóa và minh bạch.",
+                pricingTitle: "Ưu đãi dịch vụ của chúng tôi",
+                pricingPlaceholderFrom: "Từ",
+                pricingPlaceholderOnQuote: "Theo báo giá",
+                pricingCTA: "Yêu cầu báo giá",
+            }
+        };
+
+        let currentLang = localStorage.getItem('lang') || 'fr';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('lang', lang);
+            document.documentElement.lang = lang; // Set HTML lang attribute
+
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                } else {
+                    element.textContent = translations['fr'][key] || `[${key}]`; // Fallback to French or key
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-i18n-placeholder');
+                if (translations[lang] && translations[lang][key]) {
+                    element.placeholder = translations[lang][key];
+                } else {
+                    element.placeholder = translations['fr'][key] || `[${key}]`; // Fallback to French or key
+                }
+            });
+
+            // Update active language button/selection
+            document.querySelectorAll('.lang-switcher button').forEach(button => {
+                if (button.dataset.lang === lang) {
+                    button.classList.add('bg-accent-gold', 'text-soft-white');
+                    button.classList.remove('text-accent-gold', 'hover:text-soft-white', 'hover:bg-accent-gold/20');
+                } else {
+                    button.classList.remove('bg-accent-gold', 'text-soft-white');
+                    button.classList.add('text-accent-gold', 'hover:text-soft-white', 'hover:bg-accent-gold/20');
+                }
+            });
+        }
+
+        // Initialize language and add event listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            setLanguage(currentLang);
+
+            document.querySelectorAll('.lang-switcher button').forEach(button => {
+                button.addEventListener('click', () => {
+                    setLanguage(button.dataset.lang);
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
